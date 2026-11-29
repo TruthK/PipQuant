@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zhihu-intel"
+version = "0.2.0"
+description = "知乎财经创作者观点简报：MediaCrawler 首抓、Pi Skill 研究、四节简报"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "chinese-calendar>=1.10",
+    "PyYAML>=6,<7",
+    "markdown>=3.5",
+]
+
+[project.entry-points."ashare.plugins"]
+zhihu_intel = "zhihu_intel.cli:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]

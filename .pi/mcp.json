@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "aktools": {
+      "command": "uvx",
+      "args": ["--from", "aktools", "aktools-mcp"],
+      "exposure": "direct",
+      "description": "AKShare 金融数据：接口发现、说明和获取"
+    }
+  }
+}
