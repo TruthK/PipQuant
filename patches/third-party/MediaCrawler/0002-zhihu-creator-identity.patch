@@ -1,0 +1,39 @@
+Subject: [PATCH] Zhihu: honor configured creator list and tag rows with creator token
+
+--- a/model/m_zhihu.py
++++ b/model/m_zhihu.py
+@@ -39,6 +39,7 @@
+     comment_count: int = Field(default=0, description="Comment count")
+     source_keyword: str = Field(default="", description="Source keyword")
+     creator_hash: str = Field(default="", description="Creator anonymized hash")
++    creator_url_token: str = Field(default="", description="Configured creator URL token")
+     user_nickname: str = Field(default="", description="User nickname (masked)")
+ 
+ 
+--- a/media_platform/zhihu/client.py
++++ b/media_platform/zhihu/client.py
+@@ -498,6 +498,8 @@
+             paging_info = res.get("paging", {})
+             is_end = paging_info.get("is_end")
+             contents = self._extractor.extract_content_list_from_creator(res.get("data"))
++            for content in contents:
++                content.creator_url_token = url_token
+             if max_count is not None and contents:
+                 if not _is_descending_by_created(contents, last_created):
+                     raise DataFetchError(
+--- a/cmd_arg/arg.py
++++ b/cmd_arg/arg.py
+@@ -411,6 +411,13 @@
+                 config.TIEBA_CREATOR_URL_LIST = [
+                     _normalize_tieba_creator_url(item) for item in creator_id_list
+                 ]
++            elif platform == PlatformEnum.ZHIHU:
++                config.ZHIHU_CREATOR_URL_LIST = [
++                    item
++                    if item.startswith(("http://", "https://"))
++                    else f"https://www.zhihu.com/people/{item}"
++                    for item in creator_id_list
++                ]
+ 
+         return SimpleNamespace(
+             platform=config.PLATFORM,
