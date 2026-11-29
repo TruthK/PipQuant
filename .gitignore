@@ -1,0 +1,59 @@
+# Local workspace: config, data, logs, reports, research and temp files
+/workspace/
+/.vscode/
+
+# Secrets and local overrides
+.env
+.env.*
+!.env.example
+/plugins/zhihu_intel/config/zhihu_intel.yaml
+*.local.yaml
+
+# Python and tooling caches
+/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+/.pytest_cache/
+/.ruff_cache/
+/.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Generated runtime files outside the workspace
+*.log
+*.duckdb
+*.duckdb.wal
+
+# Pi local state; project MCP config is committed
+/.pi/sessions/
+/.pi/cache/
+/.pi/auth*
+/.pi/*.jsonl
+
+# Vendored MediaCrawler runtime; runtime source (including cache/) is tracked
+/third_party/MediaCrawler/.venv/
+/third_party/MediaCrawler/browser_data/
+/third_party/MediaCrawler/data/
+/third_party/MediaCrawler/logs/
+/third_party/MediaCrawler/downloads/
+/third_party/MediaCrawler/media_data/
+/third_party/MediaCrawler/**/*.db
+# Unused upstream UI, tests and CI stay local
+/third_party/MediaCrawler/webui/
+/third_party/MediaCrawler/test/
+/third_party/MediaCrawler/tests/
+/third_party/MediaCrawler/media_platform/tieba/test_data/
+/third_party/MediaCrawler/.github/
+/third_party/MediaCrawler/package.json
+/third_party/MediaCrawler/package-lock.json
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
