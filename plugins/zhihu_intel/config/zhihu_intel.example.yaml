@@ -1,0 +1,56 @@
+# 示例配置。复制为 zhihu_intel.yaml 后填写真实密钥；不要提交真实文件。
+# cp plugins/zhihu_intel/config/zhihu_intel.example.yaml \
+#    workspace/config/zhihu_intel.yaml
+# chmod 600 workspace/config/zhihu_intel.yaml
+
+# 知乎市场情报插件配置
+#
+# 相对路径按仓库根目录解析。运行期不读取环境变量。
+# 文件含模型密钥，权限保持 600，不要提交真实值。
+#
+creators:
+- id: example-creator-1
+  name: 创作者示例 1
+  url: https://www.zhihu.com/people/example-creator-1
+- id: example-creator-2
+  name: 创作者示例 2
+  url: https://www.zhihu.com/people/example-creator-2
+time_window:
+  anchor_time: '14:30'
+crawl:
+  daily_quota: 3
+  creator_hard_cap: 10
+  login_type: qrcode
+  headless: true
+  media_crawler_dir: third_party/MediaCrawler
+  python: ''
+  timeout_seconds: 1800
+  sleep_seconds: 2.0
+pi:
+  command: pi
+  provider: deepseek
+  model: deepseek-flash
+  reasoning: max
+  timeout_seconds: 3600
+  skills_dir: skills
+  api_key: &deepseek_api_key "sk-REPLACE_ME"
+search:
+  base_url: https://api.deepseek.com/v1/tools
+  api_key: *deepseek_api_key
+  max_results: 5
+  timeout_seconds: 30
+paths:
+  temp_dir: workspace/tmp/zhihu_intel
+  report_dir: workspace/reports/zhihu
+delivery:
+  email: false
+  cleanup: true
+  smtp:
+    host: ''
+    port: 465
+    username: ''
+    password: ''
+    sender: ''
+    recipients: []
+run:
+  mode: full
